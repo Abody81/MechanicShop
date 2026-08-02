@@ -1,0 +1,37 @@
+using System.Text.RegularExpressions;
+using MechanicShop.Domain.Results;
+
+namespace MechanicShop.Domain.Entities.Vehicles.ValueObjects;
+
+public sealed record class LicensePlate
+{
+    public const short MinLicensePlateLength = 2;
+    public const short MaxLicensePlateLength = 8;
+
+    public static readonly Regex PlateRegex = new(@"^[A-Z0-9\s\-]+$", RegexOptions.Compiled);
+
+    public string Value { get; } = null!;
+
+    private LicensePlate() { }
+
+    private LicensePlate(string value) => Value = value;
+
+    public static Result<LicensePlate> Create(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return LicensePlateErrors.EmptyLicensePlate;
+
+        value = value.Trim().ToUpperInvariant();
+
+        if (value.Length < MinLicensePlateLength)
+            return LicensePlateErrors.MinLengthExceeded;
+
+        if (value.Length > MaxLicensePlateLength)
+            return LicensePlateErrors.MaxLengthExceeded;
+
+        if (!PlateRegex.IsMatch(value))
+            return LicensePlateErrors.InvalidLicensePlate;
+
+        return new LicensePlate(value);
+    }
+}
