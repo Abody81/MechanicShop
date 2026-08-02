@@ -1,0 +1,57 @@
+## .NET / dotnet core
+bin/
+obj/
+*.user
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## NuGet
+*.nupkg
+*.snupkg
+packages/
+*.nupkg.decompressed
+
+## Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+
+## User-specific
+.vs/
+.vscode/**
+
+## Rider
+.idea/
+
+## Test results
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+
+## OS files
+.DS_Store
+Thumbs.db
+thumbs.db
+
+## Logs
+*.log
+
+## Local configuration
+appsettings.Development.json
+appsettings.Local.json
+.env
