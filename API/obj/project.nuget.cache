@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "CeqPHXmNYs8=",
+  "success": true,
+  "projectFilePath": "E:\\Enterprice Projects\\MechanicShop\\API\\API.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Admin\\.nuget\\packages\\microsoft.aspnetcore.openapi\\11.0.0-preview.6.26359.118\\microsoft.aspnetcore.openapi.11.0.0-preview.6.26359.118.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\microsoft.openapi\\3.6.0\\microsoft.openapi.3.6.0.nupkg.sha512"
+  ],
+  "logs": []
+}

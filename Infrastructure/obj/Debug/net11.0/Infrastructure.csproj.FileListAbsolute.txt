@@ -1,0 +1,14 @@
+E:\Enterprice Projects\MechanicShop\Infrastructure\bin\Debug\net11.0\Infrastructure.deps.json
+E:\Enterprice Projects\MechanicShop\Infrastructure\bin\Debug\net11.0\Infrastructure.dll
+E:\Enterprice Projects\MechanicShop\Infrastructure\bin\Debug\net11.0\Infrastructure.pdb
+E:\Enterprice Projects\MechanicShop\Infrastructure\obj\Debug\net11.0\Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+E:\Enterprice Projects\MechanicShop\Infrastructure\obj\Debug\net11.0\Infrastructure.AssemblyInfoInputs.cache
+E:\Enterprice Projects\MechanicShop\Infrastructure\obj\Debug\net11.0\Infrastructure.AssemblyInfo.cs
+E:\Enterprice Projects\MechanicShop\Infrastructure\obj\Debug\net11.0\Infrastructure.csproj.CoreCompileInputs.cache
+E:\Enterprice Projects\MechanicShop\Infrastructure\obj\Debug\net11.0\Infrastructure.dll
+E:\Enterprice Projects\MechanicShop\Infrastructure\obj\Debug\net11.0\refint\Infrastructure.dll
+E:\Enterprice Projects\MechanicShop\Infrastructure\obj\Debug\net11.0\Infrastructure.pdb
+E:\Enterprice Projects\MechanicShop\Infrastructure\obj\Debug\net11.0\ref\Infrastructure.dll
+E:\Enterprice Projects\MechanicShop\Infrastructure\obj\Debug\net11.0\Infrastructure.csproj.AssemblyReference.cache
+E:\Enterprice Projects\MechanicShop\Infrastructure\bin\Debug\net11.0\Infrastructure.runtimeconfig.json
+E:\Enterprice Projects\MechanicShop\Infrastructure\obj\Debug\net11.0\Infrastructure.genruntimeconfig.cache

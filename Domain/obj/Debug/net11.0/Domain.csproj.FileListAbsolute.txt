@@ -1,0 +1,11 @@
+E:\Enterprice Projects\MechanicShop\Domain\bin\Debug\net11.0\Domain.deps.json
+E:\Enterprice Projects\MechanicShop\Domain\bin\Debug\net11.0\Domain.dll
+E:\Enterprice Projects\MechanicShop\Domain\bin\Debug\net11.0\Domain.pdb
+E:\Enterprice Projects\MechanicShop\Domain\obj\Debug\net11.0\Domain.GeneratedMSBuildEditorConfig.editorconfig
+E:\Enterprice Projects\MechanicShop\Domain\obj\Debug\net11.0\Domain.AssemblyInfoInputs.cache
+E:\Enterprice Projects\MechanicShop\Domain\obj\Debug\net11.0\Domain.AssemblyInfo.cs
+E:\Enterprice Projects\MechanicShop\Domain\obj\Debug\net11.0\Domain.csproj.CoreCompileInputs.cache
+E:\Enterprice Projects\MechanicShop\Domain\obj\Debug\net11.0\Domain.dll
+E:\Enterprice Projects\MechanicShop\Domain\obj\Debug\net11.0\refint\Domain.dll
+E:\Enterprice Projects\MechanicShop\Domain\obj\Debug\net11.0\Domain.pdb
+E:\Enterprice Projects\MechanicShop\Domain\obj\Debug\net11.0\ref\Domain.dll
