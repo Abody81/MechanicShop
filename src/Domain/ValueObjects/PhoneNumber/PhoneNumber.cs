@@ -5,10 +5,10 @@ namespace MechanicShop.Domain.ValueObjects.PhoneNumber;
 
 public record class PhoneNumber
 {
-    public const short MinPhoneNumberLength = 7;
+    public const short MinPhoneNumberLength = 8;
     public const short MaxPhoneNumberLength = 15;
 
-    public static readonly Regex PhoneRegex = new(@"^\+?[0-9\s\-\(\)]+$", RegexOptions.Compiled);
+    public static readonly Regex PhoneRegex = new(@"^\+?\d[\d\s\(\)-]*$", RegexOptions.Compiled);
 
     public string Value { get; } = null!;
 

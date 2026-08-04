@@ -1,6 +1,6 @@
 using MechanicShop.Domain.Results;
 
-namespace Domain.ValueObjects.Name;
+namespace MechanicShop.Domain.ValueObjects.PersonName;
 
 public static class PersonNameErrors
 {
@@ -14,6 +14,5 @@ public static class PersonNameErrors
 
     public static Error InvalidFirstName = Error.Invalid(className, "FirstName", "First name");
     public static Error InvalidLastName = Error.Invalid(className, "LastName", "Last name");
-
-
+    
 }

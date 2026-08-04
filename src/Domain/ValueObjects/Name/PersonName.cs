@@ -1,14 +1,14 @@
 using System.Text.RegularExpressions;
 using MechanicShop.Domain.Results;
 
-namespace Domain.ValueObjects.Name;
+namespace MechanicShop.Domain.ValueObjects.PersonName;
 
 public record class PersonName
 {
     public const short MaxFirstNameLength = 30;
     public const short MaxLastNameLength = 30;
 
-    public static readonly Regex NameRegex = new Regex(@"^[a-zA-Z\s\-]+$", RegexOptions.Compiled);
+    public static readonly Regex NameRegex = new Regex(@"^[a-zA-Z\-']+$", RegexOptions.Compiled);
 
     public string FirstName { get; } = null!;
     public string LastName { get; } = null!;
