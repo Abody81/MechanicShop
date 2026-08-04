@@ -12,7 +12,7 @@ public record class PersonName
 
     public string FirstName { get; } = null!;
     public string LastName { get; } = null!;
-    
+
     private PersonName() { }
 
     private PersonName(string firstName, string lastName)
@@ -38,14 +38,20 @@ public record class PersonName
         if (lastName.Length > MaxLastNameLength)
             return PersonNameErrors.ExceededMaxLengthLastName;
 
+        // Invlid 
+        if (!firstName.Any(char.IsLetter))
+            return PersonNameErrors.InvalidFirstName;
+
+        if (!lastName.Any(char.IsLetter))
+            return PersonNameErrors.InvalidLastName;
 
         if (!NameRegex.IsMatch(firstName))
             return PersonNameErrors.InvalidFirstName;
 
         if (!NameRegex.IsMatch(lastName))
             return PersonNameErrors.InvalidLastName;
-            
-        return new PersonName(firstName,lastName) ;
+
+        return new PersonName(firstName, lastName);
     }
 
 }

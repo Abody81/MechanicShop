@@ -41,12 +41,21 @@ public sealed record class VehicleSpecification
         if (model.Length > MaxModelNameLength)
             return VehicleSpecificationErrors.ExceededMaxLengthModel;
 
+        // Invalid make
+        if (!make.Any(char.IsLetter))
+            return VehicleSpecificationErrors.InvalidMake;
+
         if (!MakeModelRegex.IsMatch(make))
             return VehicleSpecificationErrors.InvalidMake;
+
+        // Invalid model
+        if (!model.Any(char.IsLetter))
+            return VehicleSpecificationErrors.InvalidModel;
 
         if (!MakeModelRegex.IsMatch(model))
             return VehicleSpecificationErrors.InvalidModel;
 
+        // Invalid year
         if (year < MinCarYearDate || year > DateTime.Now.Year + 1)
             return VehicleSpecificationErrors.InvalidYear;
 

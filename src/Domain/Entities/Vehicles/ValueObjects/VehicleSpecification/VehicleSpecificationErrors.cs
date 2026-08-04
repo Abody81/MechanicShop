@@ -15,6 +15,7 @@ public static class VehicleSpecificationErrors
     public static Error InvalidMake = Error.Invalid(className, "Make", "Make");
     public static Error InvalidModel = Error.Invalid(className, "Model", "Model");
 
+    // Year
     public static Error InvalidYear = Error.Invalid(className, "Year", "Year");
 
 }

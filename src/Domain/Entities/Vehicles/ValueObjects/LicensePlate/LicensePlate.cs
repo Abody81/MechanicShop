@@ -29,6 +29,10 @@ public sealed record class LicensePlate
         if (value.Length > MaxLicensePlateLength)
             return LicensePlateErrors.MaxLengthExceeded;
 
+        // Invalid
+        if (!char.IsLetterOrDigit(value[0]))
+            return LicensePlateErrors.InvalidLicensePlate;
+
         if (!PlateRegex.IsMatch(value))
             return LicensePlateErrors.InvalidLicensePlate;
 

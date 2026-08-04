@@ -28,6 +28,8 @@ public class PersonNameTest
     [InlineData("  ", "   ")]
     [InlineData("123", "aaa")]
     [InlineData("aaa", "123")]
+    [InlineData("'-", "aaa")]
+    [InlineData("aaa", "-'")]
     public void CreatePersonNameFailureTest(string firstName, string lastName)
     {
         // Act
