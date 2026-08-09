@@ -1,5 +1,8 @@
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using MechanicShop.Domain.Results;
+
+[assembly: InternalsVisibleTo("Infrastructure")]
 
 namespace MechanicShop.Domain.ValueObjects.PhoneNumber;
 
@@ -37,4 +40,7 @@ public record class PhoneNumber
 
         return new PhoneNumber(value);
     }
+
+     internal static PhoneNumber FromPersistence(string value)
+        => new(value);
 }

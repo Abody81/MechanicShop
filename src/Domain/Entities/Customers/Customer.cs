@@ -1,8 +1,9 @@
 using MechanicShop.Domain.Common.Primitives;
 using MechanicShop.Domain.ValueObjects.PhoneNumber;
 using MechanicShop.Domain.ValueObjects.PersonName;
-using MechanicShop.Domain.Entities.Vehicles;
+using MechanicShop.Domain.Entities.Customers.Vehicles;
 using MechanicShop.Domain.Results;
+using MechanicShop.Domain.ValueObjects.Email;
 
 namespace MechanicShop.Domain.Entities.Customers;
 
@@ -12,41 +13,48 @@ public class Customer : BaseEntity
 
     public PersonName Name { get; private set; } = null!;
     public PhoneNumber Phone { get; private set; } = null!;
-    public string Email { get; private set;  } = null!;
+    public Email Email { get; private set; } = null!;
     public IReadOnlyCollection<Vehicle> Vehicles => _vehicles.AsReadOnly();
-
+    
     private Customer() { }
 
-    private Customer(PersonName name, PhoneNumber phone, string email, List<Vehicle> vehicles)
+    private Customer(PersonName name, PhoneNumber phone, Email email)
     {
         Name = name;
         Phone = phone;
         Email = email;
-        
-        if (vehicles is not null && vehicles.Count > 0)
+    }
+
+    public static Result<Customer> Create(PersonName name, PhoneNumber phone, Email email, IEnumerable<InitialVehicleData> vehiclesData)
+    {
+        Customer customer = new Customer(name, phone, email);
+
+        var AddVehiclesResult = customer.AddVehicles(vehiclesData);
+        if (AddVehiclesResult.IsFailure) return AddVehiclesResult.Errors;
+
+        return customer;
+    }
+
+    private Result AddVehicles(IEnumerable<InitialVehicleData> vehicleData)
+    {
+        foreach (var Data in vehicleData)
         {
-            _vehicles.AddRange(vehicles);
-        }    
-    }
+            var VehicleResult = Vehicle.Create(this.Id, Data.Specification, Data.LicensePlate);
 
-    public static Result<Customer> Create(PersonName name, PhoneNumber phone, string email, List<Vehicle> vehicles)
-    {
-        // if (name is null)
-        //     return CustomerErrors.NullName;
+            if (VehicleResult.IsFailure)
+                return Result<IEnumerable<Vehicle>>.Failure(VehicleResult);
 
-        // if (phone is null)
-        //     return CustomerErrors.NullPhone;
+            _vehicles.Add(VehicleResult.Value);
+        }
 
-        // if (string.IsNullOrWhiteSpace(email))
-        //     return CustomerErrors.EmptyEmail;
-
-        return new Customer(name, phone, email.Trim().ToLower(), vehicles);
-    }
-
-    public void AddVehicle(Vehicle vehicle)
-    {
-        if (vehicle is null) return;
-        
-        _vehicles.Add(vehicle);
+        return Result.Success();
     }
 }
+
+// private Customer(PersonName name, PhoneNumber phone, Email email, IEnumerable<Vehicle> vehicles)
+    // {
+    //     Name = name;
+    //     Phone = phone;
+    //     Email = email;
+    //     _vehicles.AddRange(vehicles);
+    // }

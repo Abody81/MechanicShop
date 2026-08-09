@@ -1,4 +1,4 @@
-using MechanicShop.Domain.Entities.Vehicles.ValueObjects;
+using MechanicShop.Domain.Entities.Customers.Vehicles.ValueObjects;
 
 namespace MechanicShop.Domain.UnitTests.Entities.Vehicles.ValueObjects;
 

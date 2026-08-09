@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using MechanicShop.Domain.Results;
 
-namespace MechanicShop.Domain.Entities.Vehicles.ValueObjects;
+namespace MechanicShop.Domain.Entities.Customers.Vehicles.ValueObjects;
 
 public sealed record class VehicleSpecification
 {
@@ -13,18 +13,18 @@ public sealed record class VehicleSpecification
 
     public string Make { get; } = null!;
     public string Model { get; } = null!;
-    public int Year { get; }
+    public short Year { get; }
 
     private VehicleSpecification() { }
 
-    private VehicleSpecification(string make, string model, int year)
+    private VehicleSpecification(string make, string model, short year)
     {
         Make = make;
         Model = model;
         Year = year;
     }
 
-    public static Result<VehicleSpecification> Create(string make, string model, int year)
+    public static Result<VehicleSpecification> Create(string make, string model, short year)
     {
         if (string.IsNullOrWhiteSpace(make))
             return VehicleSpecificationErrors.EmptyMake;

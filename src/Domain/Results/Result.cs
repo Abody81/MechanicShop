@@ -126,4 +126,7 @@ public class Result<T> : Result, IResult<T>
     public static implicit operator Result<T>(Error value)
     => Failure(value);
 
+    public static implicit operator Result<T>(List<Error> value)
+    => Failure(value);
+
 }

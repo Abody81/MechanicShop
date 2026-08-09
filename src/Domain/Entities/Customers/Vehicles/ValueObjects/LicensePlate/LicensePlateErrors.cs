@@ -1,6 +1,6 @@
 using MechanicShop.Domain.Results;
 
-namespace MechanicShop.Domain.Entities.Vehicles.ValueObjects;
+namespace MechanicShop.Domain.Entities.Customers.Vehicles.ValueObjects;
 
 public static class LicensePlateErrors
 {

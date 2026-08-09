@@ -1,7 +1,10 @@
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using MechanicShop.Domain.Results;
 
-namespace MechanicShop.Domain.Entities.Vehicles.ValueObjects;
+[assembly: InternalsVisibleTo("Infrastructure")]
+
+namespace MechanicShop.Domain.Entities.Customers.Vehicles.ValueObjects;
 
 public sealed record class LicensePlate
 {
@@ -38,4 +41,7 @@ public sealed record class LicensePlate
 
         return new LicensePlate(value);
     }
+
+    internal static LicensePlate FromPersistence(string value)
+        => new(value);
 }
