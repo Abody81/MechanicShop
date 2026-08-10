@@ -6,5 +6,5 @@ public static class VehicleErrors
 {
     public const string ClassName = "Vehicle";
 
-    public static Error InvlidId = Error.Invalid(ClassName, "CustomerId", "Customer id");
+    public static Error InvlidId = Error.Invalid(ClassName, "Id", "Customer id");
 }

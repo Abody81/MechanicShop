@@ -17,7 +17,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20260809090351_Initail migration";
+    public override string LastMigrationId => "20260809111016_Test ConfigureConventions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -53,13 +53,13 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         b1.Property<string>("FirstName")
                             .IsRequired()
                             .HasMaxLength(30)
-                            .HasColumnType("nvarchar(30)")
+                            .HasColumnType("varchar")
                             .HasColumnName("FirstName");
 
                         b1.Property<string>("LastName")
                             .IsRequired()
                             .HasMaxLength(30)
-                            .HasColumnType("nvarchar(30)")
+                            .HasColumnType("varchar")
                             .HasColumnName("LastName");
                     });
 
@@ -94,13 +94,13 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         b1.Property<string>("Make")
                             .IsRequired()
                             .HasMaxLength(40)
-                            .HasColumnType("nvarchar(40)")
+                            .HasColumnType("varchar")
                             .HasColumnName("Make");
 
                         b1.Property<string>("Model")
                             .IsRequired()
                             .HasMaxLength(50)
-                            .HasColumnType("nvarchar(50)")
+                            .HasColumnType("varchar")
                             .HasColumnName("Model");
 
                         b1.Property<short>("Year")
