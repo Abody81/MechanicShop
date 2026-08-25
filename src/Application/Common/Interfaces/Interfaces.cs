@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using MechanicShop.Domain.Entities.Customers;
 using MechanicShop.Domain.Entities.Customers.Vehicles;
 
-namespace MechanicShop.Application.Common.interfaces;
+namespace MechanicShop.Application.Common.Interfaces;
 
 public interface IAppDbContext
 {

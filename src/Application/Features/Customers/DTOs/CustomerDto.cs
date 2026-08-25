@@ -6,7 +6,6 @@ public record CustomerDto(
     Guid Id,
     string FirstName,
     string LastName,
-    string FullName,
     string Phone,
     string Email,
     IEnumerable<VehicleDto> VehicleDtos
@@ -20,7 +19,6 @@ public static class CustomerMappingExtensions
             Id: customer.Id,
             FirstName: customer.Name.FirstName,
             LastName: customer.Name.LastName,
-            FullName: $"{customer.Name.FirstName} {customer.Name.LastName}",
             Phone: customer.Phone.Value,
             Email: customer.Email.Value,
             VehicleDtos: customer.Vehicles.Select(v => v.ToDto())

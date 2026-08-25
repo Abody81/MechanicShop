@@ -6,14 +6,33 @@ public class Result : IResult
 {
     public bool IsSuccess { get; protected set; } = true;
     public List<Error> Errors { get; protected set; } = [];
-    public ErrorType ErrorType { get; protected set; }
     public bool IsFailure => !IsSuccess;
 
     protected Result() { }
 
-    public Result(ErrorType errorType) { ErrorType = errorType; }
-
     public static Result Success() => new() { IsSuccess = true };
+
+    public static Result Failure(Error error) =>
+       new()
+       {
+           IsSuccess = false,
+           Errors = [new(error.ErrorType, error.ErrorCode, error.Message, error.Metadata)],
+       };
+
+
+    public static Result Failure(Result failedResult) =>
+      new()
+      {
+          IsSuccess = false,
+          Errors = failedResult.Errors,
+      };
+
+    public static Result Failure(List<Error> errors) =>
+      new()
+      {
+          IsSuccess = false,
+          Errors = errors,
+      };
 
     public static Result Failure(ErrorType errorType, string errorCode, string message,
         Dictionary<string, object>? metadata = default) =>
@@ -21,24 +40,8 @@ public class Result : IResult
         {
             IsSuccess = false,
             Errors = [new(errorType, errorCode, message, metadata)],
-            ErrorType = errorType
         };
 
-    public static Result Failure(Error error) =>
-       new()
-       {
-           IsSuccess = false,
-           Errors = [new(error.ErrorType, error.ErrorCode, error.Message, error.Metadata)],
-           ErrorType = error.ErrorType
-       };
-
-    public static Result Failure(Result failedResult) =>
-      new()
-      {
-          IsSuccess = false,
-          Errors = failedResult.Errors,
-          ErrorType = failedResult.ErrorType
-      };
 
     public void AddError(Error error)
     {
@@ -46,49 +49,71 @@ public class Result : IResult
         Errors.Add(new(error.ErrorType, error.ErrorCode, error.Message, error.Metadata));
     }
 
+
     public static implicit operator Result(Error value)
     => Failure(value);
+
+    public static implicit operator Result(List<Error> errors)
+    => Failure(errors);
 }
 
-public class Result<T> : Result, IResult<T>
+public class Result<T> : IResult<T>
 {
-    public T Value { get; set; }
+    public T Value { get; private set; }
+    public List<Error> Errors { get; protected set; } = [];
+    public bool IsSuccess { get; protected set; } = true;
+    public bool IsFailure => !IsSuccess;
+
 
     public static Result<T> Success(T data)
-       => new() { IsSuccess = true, Value = data };
-
-    public new static Result<T> Failure(ErrorType errorType, string errorCode, string message,
-        Dictionary<string, object>? metadata = default)
-        => new()
+    {
+        return new()
         {
-            IsSuccess = false,
-            Errors = [new(errorType, errorCode, message, metadata)],
-            ErrorType = errorType
+            IsSuccess = true,
+            Value = data
         };
+    }
+
+
+    public static Result<T> Failure(Error error) =>
+     new()
+     {
+         IsSuccess = false,
+         Errors = [new(error.ErrorType, error.ErrorCode, error.Message, error.Metadata)]
+     };
+
 
     public static Result<T> Failure(Result<T> failedResult) =>
-    new()
-    {
-        IsSuccess = false,
-        Errors = failedResult.Errors,
-        ErrorType = failedResult.ErrorType
-    };
+   new()
+   {
+       IsSuccess = false,
+       Errors = failedResult.Errors,
+   };
+
 
     public static Result<T> Failure(Result failedResult) =>
       new()
       {
           IsSuccess = false,
           Errors = failedResult.Errors,
-          ErrorType = failedResult.ErrorType
       };
 
-    public static Result<T> Failure(Error error) =>
-       new()
-       {
-           IsSuccess = false,
-           Errors = [new(error.ErrorType, error.ErrorCode, error.Message, error.Metadata)],
-           ErrorType = error.ErrorType
-       };
+     public static Result<T> Failure(List<Error> errors) =>
+      new()
+      {
+          IsSuccess = false,
+          Errors = errors,
+      };
+
+
+    public new static Result<T> Failure(ErrorType errorType, string errorCode, string message,
+        Dictionary<string, object>? metadata = default)
+        => new()
+        {
+            IsSuccess = false,
+            Errors = [new(errorType, errorCode, message, metadata)]
+        };
+
 
     public static Result<T> Failure(Error error, Dictionary<string, object>? additionalMetadata = default)
     {
@@ -108,7 +133,6 @@ public class Result<T> : Result, IResult<T>
         {
             IsSuccess = false,
             Errors = [new(error.ErrorType, error.ErrorCode, error.Message, mergedMetadata)],
-            ErrorType = error.ErrorType
         };
     }
 

@@ -1,4 +1,4 @@
-using MechanicShop.Application.Common.interfaces;
+using MechanicShop.Application.Common.Interfaces;
 using MechanicShop.Application.Features.Customers.DTOs;
 using MechanicShop.Domain.Results;
 using Mediator;

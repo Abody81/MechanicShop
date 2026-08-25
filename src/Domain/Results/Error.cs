@@ -1,9 +1,8 @@
 ﻿namespace MechanicShop.Domain.Results;
 
 public readonly record struct Error(ErrorType ErrorType, string ErrorCode, string Message,
-Dictionary<string, object>? Metadata = default)
+        Dictionary<string, object>? Metadata = default)
 {
-
         public static Error Empty(string className, string errorCode, string propertyName, string? message = default)
         => new(ErrorType.Validation,
                 $"{className}.{errorCode}.Empty",
@@ -16,6 +15,7 @@ Dictionary<string, object>? Metadata = default)
                 $"{entityName} not Found.");
 
 
+        // TooLong //
         public static Error TooLong(string className, string errorCode, int maxLength, string propertyName)
         => new(ErrorType.Validation,
                 $"{className}.{errorCode}.TooLong",
@@ -29,6 +29,24 @@ Dictionary<string, object>? Metadata = default)
                 new() { { "MaxLength", maxLength } });
 
 
+        // Already Exist //
+        public static Error AlreadyExist(string className, string errorCode, string propertyName)
+        => new(ErrorType.AlreadyExists,
+                $"{className}.{errorCode}.Exist",
+                $"{propertyName} is already exist.");
+
+        public static Error AlreadyExist(string className, string errorCode, string propertyName, Dictionary<string,object> metadata)
+        => new(ErrorType.AlreadyExists,
+                $"{className}.{errorCode}.Exist",
+                $"{propertyName} is already exist.",
+                metadata);                
+        
+        public static Error AlreadyExistWM(string className, string errorCode, string message, Dictionary<string,object> metadata)
+        => new(ErrorType.AlreadyExists,
+                $"{className}.{errorCode}.Exist",
+                message,
+                metadata);                
+
         public static Error Invalid(string className, string errorCode, string propertyName)
         => new(ErrorType.Validation,
                 $"{className}.{errorCode}.Invalid",
@@ -38,6 +56,8 @@ Dictionary<string, object>? Metadata = default)
         => new(ErrorType.Validation,
                 $"{className}.{errorCode}.Invalid",
                 message);
+
+        /// ////////////////////////////////
 
 
         public static Error TooShort(string className, string errorCode, int minLength, string propertyName)
