@@ -7,7 +7,11 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        services.AddMediator();
+        services.AddMediator(op =>
+        {
+            op.ServiceLifetime = ServiceLifetime.Singleton;
+        });
+
 
         return services;
     }

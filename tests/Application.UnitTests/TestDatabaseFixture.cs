@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MechanicShop.Application.UnitTests;
 
-public class TestDatabaseFixture : IAsyncLifetime
+public class TestDatabaseFixtureSQLite : IAsyncLifetime
 {
     private SqliteConnection _connection = null!;
     public DbContextOptions<AppDbContext> Options { get; private set; } = null!;

@@ -14,19 +14,19 @@ public class Vehicle : BaseEntity
 
     private Vehicle() { }
 
-    private Vehicle(Guid custonmerId, VehicleSpecification vehicleSpecification, LicensePlate licensePlate)
+    private Vehicle(Guid customerId, VehicleSpecification vehicleSpecification, LicensePlate licensePlate)
     {
-        CustomerId = custonmerId;
+        CustomerId = customerId;
         VehicleSpecification = vehicleSpecification;
         LicensePlate = licensePlate;
     }
 
-    public static Result<Vehicle> Create(Guid custonmerId, VehicleSpecification vehicleSpecification, LicensePlate licensePlate)
+    public static Result<Vehicle> Create(Guid customerId, VehicleSpecification vehicleSpecification, LicensePlate licensePlate)
     {
-        if (custonmerId == Guid.Empty)
-            return VehicleErrors.InvlidId;
+        if (customerId == Guid.Empty)
+            return VehicleErrors.InvalidId;
 
-        return new Vehicle(custonmerId, vehicleSpecification, licensePlate);
+        return new Vehicle(customerId, vehicleSpecification, licensePlate);
     }
 }
 

@@ -7,8 +7,8 @@ namespace MechanicShop.Domain.ValueObjects.Email;
 
 public record class Email
 {
-    public const short MaxLength = 50;
-    public const short MinmumLength = 6;
+    public const short MaxLength = 100;
+    public const short MinLength = 6;
 
     public string Value { get; init; } = null!;
 
@@ -21,13 +21,13 @@ public record class Email
 
     private static bool IsValidEmail(string email)
     {
-        if (email.Length < MinmumLength)
+        if (email.Length < MinLength)
             return false;
 
         if (!char.IsLetterOrDigit(email[0]))
             return false;
 
-        if (!email.Contains('@') || !email.Contains('.'))
+        if (!email.Contains('@'))
             return false;
 
         return true;

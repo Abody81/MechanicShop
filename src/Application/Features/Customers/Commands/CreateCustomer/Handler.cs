@@ -42,7 +42,7 @@ public class Handler(IAppDbContext dbContext) : ICommandHandler<CreateCustomerCo
                 licensePlatesResult.Value[i]
             ));
         }
-
+ 
         var createCustomerResult = Customer.Create(personNameResult.Value,
         phoneNumberResult.Value,
         emailResult.Value,
@@ -73,9 +73,9 @@ public class Handler(IAppDbContext dbContext) : ICommandHandler<CreateCustomerCo
         return emailResult;
     }
 
-    private async Task<Result<PhoneNumber>> CreateAndCheckPhoneNumberIsUniqueAsync(string rawPhoenNumber, CancellationToken cancellationToken)
+    private async Task<Result<PhoneNumber>> CreateAndCheckPhoneNumberIsUniqueAsync(string rawPhoneNumber, CancellationToken cancellationToken)
     {
-        var phoneNumberResult = PhoneNumber.Create(rawPhoenNumber);
+        var phoneNumberResult = PhoneNumber.Create(rawPhoneNumber);
         if (phoneNumberResult.IsFailure)
             return phoneNumberResult;
 
@@ -112,7 +112,7 @@ public class Handler(IAppDbContext dbContext) : ICommandHandler<CreateCustomerCo
             .ToListAsync();
 
         if (licensePlatesExist.Any())
-            return CustomerAppErrors.LicensePlateAlreadyExist(licensePlatesExist);
+            return CustomerAppErrors.LicensePlateAlreadyExist(licensePlatesExist.Select(v => v.Value));
 
         return LicensePlates;
     }

@@ -27,8 +27,8 @@ public class AppDbContext : DbContext , IAppDbContext
   {
     base.ConfigureConventions(configurationBuilder);
 
-    configurationBuilder.Properties<string>()
-    .HaveColumnType("varchar");
+    // configurationBuilder.Properties<string>()
+    // .HaveColumnType("varchar");
   }
   
 }

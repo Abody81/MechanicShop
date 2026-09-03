@@ -4,8 +4,8 @@ using System.Collections.Generic;
 using MechanicShop.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
@@ -17,33 +17,33 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20260809111016_Test ConfigureConventions";
+    public override string LastMigrationId => "20260903111034_SomeChanges";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
             .HasAnnotation("ProductVersion", "11.0.0-preview.6.26359.118")
-            .HasAnnotation("Relational:MaxIdentifierLength", 128);
+            .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
-        SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+        NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
         modelBuilder.Entity("MechanicShop.Domain.Entities.Customers.Customer", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid");
 
                 b.Property<string>("Email")
                     .IsRequired()
-                    .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
                     .HasColumnName("Email");
 
                 b.Property<string>("Phone")
                     .IsRequired()
                     .HasMaxLength(15)
-                    .HasColumnType("nvarchar(15)")
+                    .HasColumnType("character varying(15)")
                     .HasColumnName("Phone");
 
                 b.ComplexProperty(typeof(Dictionary<string, object>), "Name", "MechanicShop.Domain.Entities.Customers.Customer.Name#PersonName", b1 =>
@@ -53,19 +53,18 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         b1.Property<string>("FirstName")
                             .IsRequired()
                             .HasMaxLength(30)
-                            .HasColumnType("varchar")
+                            .HasColumnType("character varying(30)")
                             .HasColumnName("FirstName");
 
                         b1.Property<string>("LastName")
                             .IsRequired()
                             .HasMaxLength(30)
-                            .HasColumnType("varchar")
+                            .HasColumnType("character varying(30)")
                             .HasColumnName("LastName");
                     });
 
-                var key = b.HasKey("Id");
-
-                SqlServerKeyBuilderExtensions.IsClustered(key);
+                b.HasKey("Id")
+                    .HasAnnotation("SqlServer:Clustered", true);
 
                 b.HasIndex("Name.FirstName", "Name.LastName");
 
@@ -76,15 +75,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid");
 
                 b.Property<Guid>("CustomerId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid");
 
                 b.Property<string>("LicensePlate")
                     .IsRequired()
                     .HasMaxLength(8)
-                    .HasColumnType("nvarchar(8)")
+                    .HasColumnType("character varying(8)")
                     .HasColumnName("LicensePlate");
 
                 b.ComplexProperty(typeof(Dictionary<string, object>), "VehicleSpecification", "MechanicShop.Domain.Entities.Customers.Vehicles.Vehicle.VehicleSpecification#VehicleSpecification", b1 =>
@@ -94,13 +93,13 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         b1.Property<string>("Make")
                             .IsRequired()
                             .HasMaxLength(40)
-                            .HasColumnType("varchar")
+                            .HasColumnType("character varying(40)")
                             .HasColumnName("Make");
 
                         b1.Property<string>("Model")
                             .IsRequired()
                             .HasMaxLength(50)
-                            .HasColumnType("varchar")
+                            .HasColumnType("character varying(50)")
                             .HasColumnName("Model");
 
                         b1.Property<short>("Year")
@@ -108,9 +107,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                             .HasColumnName("Year");
                     });
 
-                var key = b.HasKey("Id");
-
-                SqlServerKeyBuilderExtensions.IsClustered(key);
+                b.HasKey("Id")
+                    .HasAnnotation("SqlServer:Clustered", true);
 
                 b.HasIndex("CustomerId");
 

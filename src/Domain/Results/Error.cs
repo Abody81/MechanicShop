@@ -39,7 +39,15 @@ public readonly record struct Error(ErrorType ErrorType, string ErrorCode, strin
         => new(ErrorType.AlreadyExists,
                 $"{className}.{errorCode}.Exist",
                 $"{propertyName} is already exist.",
-                metadata);                
+                metadata);   
+
+
+        public static Error AlreadyExist(string errorCode, string propertyName, Dictionary<string,object> metadata)
+        => new(ErrorType.AlreadyExists,
+                errorCode,
+                $"{propertyName} is already exist.",
+                metadata);   
+
         
         public static Error AlreadyExistWM(string className, string errorCode, string message, Dictionary<string,object> metadata)
         => new(ErrorType.AlreadyExists,
