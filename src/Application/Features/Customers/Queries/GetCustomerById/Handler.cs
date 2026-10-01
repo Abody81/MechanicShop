@@ -6,9 +6,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MechanicShop.Application.Features.Customers.Queries.GetCustomerById;
 
-public class Handler(IAppDbContext dbContext) : IQueryHandler<GetCustomerByIdQuery, Result<CustomerDto>>
+public class Handler(IAppDbContext dbContext) : IQueryHandler<GetCustomerByIdQuery, Result<CustomerDTO>>
 {
-    public async ValueTask<Result<CustomerDto>> Handle(GetCustomerByIdQuery query, CancellationToken cancellationToken)
+    public async ValueTask<Result<CustomerDTO>> Handle(GetCustomerByIdQuery query, CancellationToken cancellationToken)
     {
         if (query.Id == Guid.Empty)
             return CustomerAppErrors.InvalidId;
@@ -20,6 +20,6 @@ public class Handler(IAppDbContext dbContext) : IQueryHandler<GetCustomerByIdQue
         if (customer is null)
             return CustomerAppErrors.CustomerNotFound;            
 
-        return customer.ToDto();
+        return customer.ToDTO();
     }
 }

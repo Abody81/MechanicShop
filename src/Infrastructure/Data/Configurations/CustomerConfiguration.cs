@@ -1,4 +1,5 @@
 using MechanicShop.Domain.Entities.Customers;
+using MechanicShop.Domain.Extensions;
 using MechanicShop.Domain.ValueObjects.Email;
 using MechanicShop.Domain.ValueObjects.PersonName;
 using MechanicShop.Domain.ValueObjects.PhoneNumber;
@@ -11,42 +12,43 @@ public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
 {
     public void Configure(EntityTypeBuilder<Customer> builder)
     {
-        builder.ToTable("Customers");
+        builder.ToTable("customers");
 
         builder.HasKey(c => c.Id).IsClustered();
+        builder.Property(c =>c.Id).ValueGeneratedNever();
 
         builder.ComplexProperty(c => c.Name, nameBuilder =>
         {
             nameBuilder.Property(n => n.FirstName)
-                .HasColumnName(nameof(PersonName.FirstName))
+                .HasColumnName(nameof(PersonName.FirstName).ToSnakeCase())
                 .HasMaxLength(PersonName.MaxLastNameLength)
                 .IsRequired();
 
             nameBuilder.Property(n => n.LastName)
-                .HasColumnName(nameof(PersonName.LastName))
+                .HasColumnName(nameof(PersonName.LastName).ToSnakeCase())
                 .HasMaxLength(PersonName.MaxLastNameLength)
                 .IsRequired();
 
         }).HasIndex(c => new { c.Name.FirstName, c.Name.LastName });
 
 
-        builder.Property(c => c.Phone)
-            .HasConversion(
-                phone => phone.Value,
-                value => PhoneNumber.FromPersistence(value))
-            .HasColumnName(nameof(Customer.Phone))
+        builder.ComplexProperty(c => c.Phone, phone =>
+        {
+            phone.Property(e => e.Value)
+            .HasColumnName(nameof(PhoneNumber).ToSnakeCase())
             .HasMaxLength(PhoneNumber.MaxPhoneNumberLength)
             .IsRequired();
 
-
-        builder.Property(c => c.Email)
-            .HasConversion(
-                email => email.Value,
-                value => Email.FromPersistence(value))
-            .HasColumnName(nameof(Customer.Email))
+        }).HasIndex(p => p.Phone.Value).IsUnique();;
+            
+        builder.ComplexProperty(c => c.Email, email =>
+        {
+            email.Property(e => e.Value)
+            .HasColumnName(nameof(Email).ToSnakeCase())
             .HasMaxLength(Email.MaxLength)
             .IsRequired();
 
+        }).HasIndex(c => c.Email.Value).IsUnique();
 
         builder.HasMany(c => c.Vehicles)
             .WithOne(v => v.Customer)

@@ -26,38 +26,48 @@ public sealed record class VehicleSpecification
 
     public static Result<VehicleSpecification> Create(string make, string model, short year)
     {
+        var errors = new List<Error>();
+
         if (string.IsNullOrWhiteSpace(make))
-            return VehicleSpecificationErrors.EmptyMake;
+            errors.Add(VehicleSpecificationErrors.EmptyMake);
 
         if (string.IsNullOrWhiteSpace(model))
-            return VehicleSpecificationErrors.EmptyModel;
+            errors.Add( VehicleSpecificationErrors.EmptyModel);
+
+        // return
+        if (errors.Any()) return errors;
 
         make = make.Trim();
         model = model.Trim();
 
         if (make.Length > MaxMakeNameLength)
-            return VehicleSpecificationErrors.ExceededMaxLengthMake;
+            errors.Add(VehicleSpecificationErrors.ExceededMaxLengthMake);
 
         if (model.Length > MaxModelNameLength)
-            return VehicleSpecificationErrors.ExceededMaxLengthModel;
+            errors.Add( VehicleSpecificationErrors.ExceededMaxLengthModel);
 
-        // Invalid make
+        // return
+        if (errors.Any()) return errors;
+
+        
         if (!make.Any(char.IsLetter))
-            return VehicleSpecificationErrors.InvalidMake;
+            errors.Add(VehicleSpecificationErrors.InvalidMake);
 
         if (!MakeModelRegex.IsMatch(make))
-            return VehicleSpecificationErrors.InvalidMake;
+            errors.Add( VehicleSpecificationErrors.InvalidMake);
 
         // Invalid model
         if (!model.Any(char.IsLetter))
-            return VehicleSpecificationErrors.InvalidModel;
+            errors.Add( VehicleSpecificationErrors.InvalidModel);
 
         if (!MakeModelRegex.IsMatch(model))
-            return VehicleSpecificationErrors.InvalidModel;
+            errors.Add( VehicleSpecificationErrors.InvalidModel);
 
         // Invalid year
         if (year < MinCarYearDate || year > DateTime.Now.Year + 1)
-            return VehicleSpecificationErrors.InvalidYear;
+            errors.Add( VehicleSpecificationErrors.InvalidYear);
+
+        if (errors.Any()) return errors;
 
         return new VehicleSpecification(make, model, year);
     }

@@ -4,5 +4,5 @@ using Mediator;
 
 namespace MechanicShop.Application.Features.Customers.Queries.GetCustomerById;
 
-public record class GetCustomerByIdQuery(Guid Id) : IQuery<Result<CustomerDto>>;
+public record class GetCustomerByIdQuery(Guid Id) : IQuery<Result<CustomerDTO>>;
 

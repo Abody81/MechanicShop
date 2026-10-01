@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using MechanicShop.Domain.Entities.Customers.Vehicles.ValueObjects;
 
-namespace Application.Features.Customers.Commands.UpdateCustomer;
+namespace MechanicShop.Application.Features.Customers.Commands.UpdateCustomer;
 
 public record class UpdateVehicleCommand(
 

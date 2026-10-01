@@ -1,5 +1,3 @@
-using MechanicShop.Application.Features.Customers.Commands.CreateCustomer;
-using MechanicShop.Application.Features.Customers.DTOs;
 using MechanicShop.Domain.Results;
 using Mediator;
 
@@ -11,6 +9,6 @@ public record CreateCustomerCommand
     string LastName,
     string Phone,
     string Email,
-    IEnumerable<CreateVehicleCommand> VehiclesDto
+    IEnumerable<CreateVehicleCommand> CreateVehiclesCommand
     
 ) : ICommand<Result<Guid>>;

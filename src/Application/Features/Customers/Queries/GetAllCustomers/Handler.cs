@@ -6,18 +6,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MechanicShop.Application.Features.Customers.Queries.GetAllCustomers;
 
-public class Handler(IAppDbContext dbContext): IQueryHandler<GetAllCustomersQuery, Result<IEnumerable<CustomerDto>>>
+public class Handler(IAppDbContext dbContext): IQueryHandler<GetAllCustomersQuery, Result<IEnumerable<CustomerDTO>>>
 {
-    public async ValueTask<Result<IEnumerable<CustomerDto>>> Handle(GetAllCustomersQuery query, CancellationToken cancellationToken)
+    public async ValueTask<Result<IEnumerable<CustomerDTO>>> Handle(GetAllCustomersQuery query, CancellationToken cancellationToken)
     {
         var customers = await dbContext.Customers
             .AsNoTracking()
             .Include(c => c.Vehicles)
             .ToListAsync(cancellationToken);
         
-        var dtos = customers.Select(c => c.ToDto());
+        var dtos = customers.Select(c => c.ToDTO());
 
-        return Result<IEnumerable<CustomerDto>>.Success(dtos);
+        return Result<IEnumerable<CustomerDTO>>.Success(dtos);
     }
 
 }

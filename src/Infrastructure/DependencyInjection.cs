@@ -13,10 +13,23 @@ public static class DependencyInjection
         var connectionString = configuration.GetConnectionString("DefaultConnection");
 
         services.AddDbContext<AppDbContext>(options =>
-            options.UseNpgsql(connectionString));
+            options.ConfigureAppDbContext(connectionString!));
 
         services.AddScoped<IAppDbContext, AppDbContext>();
 
         return services;
+    }
+}
+
+public static class DbContextExtensions
+{
+    public static TBuilder ConfigureAppDbContext<TBuilder>(
+        this TBuilder options, string connectionString) where TBuilder : DbContextOptionsBuilder
+    {
+        options
+            .UseNpgsql(connectionString)
+            .UseSnakeCaseNamingConvention();
+
+        return options;
     }
 }

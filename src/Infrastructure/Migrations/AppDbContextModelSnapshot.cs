@@ -17,7 +17,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20260903111034_SomeChanges";
+    public override string LastMigrationId => "20260923195448_UpdateVehicleConfiguration";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -32,19 +32,19 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
-                b.Property<string>("Email")
-                    .IsRequired()
-                    .HasMaxLength(100)
-                    .HasColumnType("character varying(100)")
-                    .HasColumnName("Email");
+                b.ComplexProperty(typeof(Dictionary<string, object>), "Email", "MechanicShop.Domain.Entities.Customers.Customer.Email#Email", b1 =>
+                    {
+                        b1.IsRequired();
 
-                b.Property<string>("Phone")
-                    .IsRequired()
-                    .HasMaxLength(15)
-                    .HasColumnType("character varying(15)")
-                    .HasColumnName("Phone");
+                        b1.Property<string>("Value")
+                            .IsRequired()
+                            .HasMaxLength(100)
+                            .HasColumnType("character varying(100)")
+                            .HasColumnName("email");
+                    });
 
                 b.ComplexProperty(typeof(Dictionary<string, object>), "Name", "MechanicShop.Domain.Entities.Customers.Customer.Name#PersonName", b1 =>
                     {
@@ -54,37 +54,65 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                             .IsRequired()
                             .HasMaxLength(30)
                             .HasColumnType("character varying(30)")
-                            .HasColumnName("FirstName");
+                            .HasColumnName("first_name");
 
                         b1.Property<string>("LastName")
                             .IsRequired()
                             .HasMaxLength(30)
                             .HasColumnType("character varying(30)")
-                            .HasColumnName("LastName");
+                            .HasColumnName("last_name");
+                    });
+
+                b.ComplexProperty(typeof(Dictionary<string, object>), "Phone", "MechanicShop.Domain.Entities.Customers.Customer.Phone#PhoneNumber", b1 =>
+                    {
+                        b1.IsRequired();
+
+                        b1.Property<string>("Value")
+                            .IsRequired()
+                            .HasMaxLength(15)
+                            .HasColumnType("character varying(15)")
+                            .HasColumnName("phone_number");
                     });
 
                 b.HasKey("Id")
+                    .HasName("pk_customers")
                     .HasAnnotation("SqlServer:Clustered", true);
 
-                b.HasIndex("Name.FirstName", "Name.LastName");
+                b.HasIndex("Email.Value")
+                    .IsUnique()
+                    .HasDatabaseName("ix_customers_email");
 
-                b.ToTable("Customers");
+                b.HasIndex("Phone.Value")
+                    .IsUnique()
+                    .HasDatabaseName("ix_customers_phone_number");
+
+                b.HasIndex("Name.FirstName", "Name.LastName")
+                    .HasDatabaseName("ix_customers_first_name_last_name");
+
+                b.ToTable("customers");
             });
 
         modelBuilder.Entity("MechanicShop.Domain.Entities.Customers.Vehicles.Vehicle", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<Guid>("CustomerId")
-                    .HasColumnType("uuid");
+                    .HasColumnType("uuid")
+                    .HasColumnName("customer_id");
 
-                b.Property<string>("LicensePlate")
-                    .IsRequired()
-                    .HasMaxLength(8)
-                    .HasColumnType("character varying(8)")
-                    .HasColumnName("LicensePlate");
+                b.ComplexProperty(typeof(Dictionary<string, object>), "LicensePlate", "MechanicShop.Domain.Entities.Customers.Vehicles.Vehicle.LicensePlate#LicensePlate", b1 =>
+                    {
+                        b1.IsRequired();
+
+                        b1.Property<string>("Value")
+                            .IsRequired()
+                            .HasMaxLength(8)
+                            .HasColumnType("character varying(8)")
+                            .HasColumnName("license_plate");
+                    });
 
                 b.ComplexProperty(typeof(Dictionary<string, object>), "VehicleSpecification", "MechanicShop.Domain.Entities.Customers.Vehicles.Vehicle.VehicleSpecification#VehicleSpecification", b1 =>
                     {
@@ -94,28 +122,30 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                             .IsRequired()
                             .HasMaxLength(40)
                             .HasColumnType("character varying(40)")
-                            .HasColumnName("Make");
+                            .HasColumnName("make");
 
                         b1.Property<string>("Model")
                             .IsRequired()
                             .HasMaxLength(50)
                             .HasColumnType("character varying(50)")
-                            .HasColumnName("Model");
+                            .HasColumnName("model");
 
                         b1.Property<short>("Year")
                             .HasColumnType("smallint")
-                            .HasColumnName("Year");
+                            .HasColumnName("year");
                     });
 
                 b.HasKey("Id")
+                    .HasName("pk_vehicles")
                     .HasAnnotation("SqlServer:Clustered", true);
 
-                b.HasIndex("CustomerId");
+                b.HasIndex("CustomerId")
+                    .HasDatabaseName("ix_vehicles_customer_id");
 
-                b.HasIndex("LicensePlate")
-                    .IsUnique();
+                b.HasIndex("LicensePlate.Value")
+                    .HasDatabaseName("ix_vehicles_license_plate");
 
-                b.ToTable("Vehicles");
+                b.ToTable("vehicles");
             });
 
         modelBuilder.Entity("MechanicShop.Domain.Entities.Customers.Vehicles.Vehicle", b =>
@@ -124,7 +154,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .WithMany("Vehicles")
                     .HasForeignKey("CustomerId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_vehicles_customers_customer_id");
 
                 b.Navigation("Customer");
             });

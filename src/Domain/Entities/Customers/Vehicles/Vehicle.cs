@@ -6,7 +6,7 @@ namespace MechanicShop.Domain.Entities.Customers.Vehicles;
 
 public class Vehicle : BaseEntity
 {
-    public Guid CustomerId { get; }
+    public Guid CustomerId { get; private set; }
     public VehicleSpecification VehicleSpecification { get; private set; } = null!;
     public LicensePlate LicensePlate { get; private set; } = null!;
 
@@ -21,16 +21,23 @@ public class Vehicle : BaseEntity
         LicensePlate = licensePlate;
     }
 
-    public static Result<Vehicle> Create(Guid customerId, VehicleSpecification vehicleSpecification, LicensePlate licensePlate)
+    internal static Result<Vehicle> Create(Guid customerId, VehicleSpecification vehicleSpecification, LicensePlate licensePlate)
     {
-        if (customerId == Guid.Empty)
-            return VehicleErrors.InvalidId;
+        if (customerId == Guid.Empty) return VehicleErrors.InvalidId;
+        if (vehicleSpecification == null) return VehicleErrors.InvalidSpecification;
+        if (licensePlate == null) return VehicleErrors.InvalidLicensePlate;
 
         return new Vehicle(customerId, vehicleSpecification, licensePlate);
     }
-}
 
-public sealed record InitialVehicleData(
-    VehicleSpecification Specification,
-    LicensePlate LicensePlate
-);
+    internal Result Update(VehicleSpecification vehicleSpecification, LicensePlate licensePlate)
+    {
+        if (vehicleSpecification == null) return VehicleErrors.InvalidSpecification;
+        if (licensePlate == null) return VehicleErrors.InvalidLicensePlate;
+
+        VehicleSpecification = vehicleSpecification;
+        LicensePlate = licensePlate;
+
+        return Result.Success();
+    }
+}

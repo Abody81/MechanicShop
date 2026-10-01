@@ -23,33 +23,43 @@ public record class PersonName
 
     public static Result<PersonName> Create(string firstName, string lastName)
     {
+        var errors = new List<Error>();
+
         if (string.IsNullOrWhiteSpace(firstName))
-            return PersonNameErrors.EmptyFirstName;
+            errors.Add(PersonNameErrors.EmptyFirstName);
 
         if (string.IsNullOrWhiteSpace(lastName))
-            return PersonNameErrors.EmptyLastName;
+            errors.Add(PersonNameErrors.EmptyLastName);
+
+        // return
+        if (errors.Any()) return errors;
 
         firstName = firstName.Trim();
         lastName = lastName.Trim();
 
         if (firstName.Length > MaxFirstNameLength)
-            return PersonNameErrors.ExceededMaxLengthFirstName;
+            errors.Add(PersonNameErrors.ExceededMaxLengthFirstName);
 
         if (lastName.Length > MaxLastNameLength)
-            return PersonNameErrors.ExceededMaxLengthLastName;
+            errors.Add(PersonNameErrors.ExceededMaxLengthLastName);
 
-        // Invlid 
+        // return
+        if (errors.Any()) return errors;
+
         if (!firstName.Any(char.IsLetter))
-            return PersonNameErrors.InvalidFirstName;
+            errors.Add(PersonNameErrors.InvalidFirstName);
 
         if (!lastName.Any(char.IsLetter))
-            return PersonNameErrors.InvalidLastName;
+            errors.Add(PersonNameErrors.InvalidLastName);
 
         if (!NameRegex.IsMatch(firstName))
-            return PersonNameErrors.InvalidFirstName;
+            errors.Add(PersonNameErrors.InvalidFirstName);
 
         if (!NameRegex.IsMatch(lastName))
-            return PersonNameErrors.InvalidLastName;
+            errors.Add(PersonNameErrors.InvalidLastName);
+
+        // return
+        if (errors.Any()) return errors;
 
         return new PersonName(firstName, lastName);
     }

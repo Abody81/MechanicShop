@@ -8,11 +8,22 @@ public readonly record struct Error(ErrorType ErrorType, string ErrorCode, strin
                 $"{className}.{errorCode}.Empty",
                 string.IsNullOrEmpty(message) ? $"{propertyName} cannot be empty." : message);
 
+        public static Error Empty(string className, string errorCode, string propertyName)
+        => new(ErrorType.Validation,
+                $"{className}.{errorCode}.Empty",
+                $"{propertyName} cannot be empty");
+
 
         public static Error NotFound(string className, string errorCode, string entityName)
         => new(ErrorType.NotFound,
                 $"{className}.{errorCode}.NotFound",
                 $"{entityName} not Found.");
+
+        public static Error NotFoundWM(string className, string errorCode, string message, Dictionary<string,object> metadata)
+        => new(ErrorType.NotFound,
+                $"{className}.{errorCode}.NotFound",
+                message,
+                metadata);
 
 
         // TooLong //

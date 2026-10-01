@@ -4,5 +4,5 @@ using Mediator;
 
 namespace MechanicShop.Application.Features.Customers.Queries.GetAllCustomers;
 
-public record class GetAllCustomersQuery() : IQuery<Result<IEnumerable<CustomerDto>>>;
+public record class GetAllCustomersQuery() : IQuery<Result<IEnumerable<CustomerDTO>>>;
 

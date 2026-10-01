@@ -16,8 +16,12 @@ public static class CustomerAppErrors
 
     public const string LicensePlateAlreadyExistCode = $"{ClassName}.LicensePlate.Exist";
     public static Error LicensePlateAlreadyExist(IEnumerable<string> licensePlates)
-    => Error.AlreadyExist(LicensePlateAlreadyExistCode, "License plate", new Dictionary<string,object>() { { "licensePlate", licensePlates } });
+    => Error.AlreadyExist(LicensePlateAlreadyExistCode, "License plate", new Dictionary<string, object>() { { "licensePlate", licensePlates } });
 
     public static Error LicensePlateDuplicated = new(ErrorType.AlreadyExists,
     $"{ClassName}.LicensePlate.Duplicated", "You can't adding two car with the same license plate");
+    
+    public static readonly Error DatabaseFailure = new Error(ErrorType.InternalError, "DATABASE_FAILURE",
+    "An internal error occurred in database.");
+   
 }

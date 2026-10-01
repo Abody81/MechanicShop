@@ -1,8 +1,6 @@
 using System.Runtime.CompilerServices;
 using MechanicShop.Domain.Results;
 
-[assembly: InternalsVisibleTo("Infrastructure")]
-
 namespace MechanicShop.Domain.ValueObjects.Email;
 
 public record class Email
@@ -40,15 +38,17 @@ public record class Email
 
         email = email.Trim();
 
+        var errors = new List<Error>();
+
         if (email.Length > MaxLength)
-            return EmailErrors.EmailExceedsMaxLength;
+            errors.Add(EmailErrors.EmailExceedsMaxLength);
 
         if (!IsValidEmail(email))
-            return EmailErrors.EmailInvalid;
+            errors.Add(EmailErrors.EmailInvalid);
+
+        // return
+        if (errors.Any()) return errors;
 
         return new Email(email);
     }
-
-    internal static Email FromPersistence(string value)
-       => new(value);
 }

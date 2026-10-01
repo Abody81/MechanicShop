@@ -1,8 +1,12 @@
 ﻿#pragma warning disable
 
+using System.Diagnostics;
+
 namespace MechanicShop.Domain.Results;
 
-public class Result : IResult
+[DebuggerStepThrough]
+
+public class Result : IResult, IValidationResult<Result>
 {
     public bool IsSuccess { get; protected set; } = true;
     public List<Error> Errors { get; protected set; } = [];
@@ -19,20 +23,9 @@ public class Result : IResult
            Errors = [new(error.ErrorType, error.ErrorCode, error.Message, error.Metadata)],
        };
 
+    public static Result Failure(Result failedResult) => new() { IsSuccess = false, Errors = failedResult.Errors };
 
-    public static Result Failure(Result failedResult) =>
-      new()
-      {
-          IsSuccess = false,
-          Errors = failedResult.Errors,
-      };
-
-    public static Result Failure(List<Error> errors) =>
-      new()
-      {
-          IsSuccess = false,
-          Errors = errors,
-      };
+    public static Result Failure(List<Error> errors) => new() { IsSuccess = false, Errors = errors };
 
     public static Result Failure(ErrorType errorType, string errorCode, string message,
         Dictionary<string, object>? metadata = default) =>
@@ -49,32 +42,25 @@ public class Result : IResult
         Errors.Add(new(error.ErrorType, error.ErrorCode, error.Message, error.Metadata));
     }
 
-
-    public static implicit operator Result(Error value)
-    => Failure(value);
+    public static implicit operator Result(Error error)
+    => Failure(error);
 
     public static implicit operator Result(List<Error> errors)
     => Failure(errors);
 }
 
-public class Result<T> : IResult<T>
+[DebuggerStepThrough]
+public class Result<T> : IResult<T>, IValidationResult<Result<T>>
 {
     public T Value { get; private set; }
     public List<Error> Errors { get; protected set; } = [];
     public bool IsSuccess { get; protected set; } = true;
     public bool IsFailure => !IsSuccess;
 
-
     public static Result<T> Success(T data)
-    {
-        return new()
-        {
-            IsSuccess = true,
-            Value = data
-        };
-    }
+    => new() { IsSuccess = true, Value = data };
 
-
+   
     public static Result<T> Failure(Error error) =>
      new()
      {
@@ -83,27 +69,12 @@ public class Result<T> : IResult<T>
      };
 
 
-    public static Result<T> Failure(Result<T> failedResult) =>
-   new()
-   {
-       IsSuccess = false,
-       Errors = failedResult.Errors,
-   };
+    public static Result<T> Failure(Result<T> failedResult) 
+    => new() {IsSuccess = false, Errors = failedResult.Errors };
 
+    public static Result<T> Failure(Result failedResult) => new() { IsSuccess = false, Errors = failedResult.Errors };
 
-    public static Result<T> Failure(Result failedResult) =>
-      new()
-      {
-          IsSuccess = false,
-          Errors = failedResult.Errors,
-      };
-
-     public static Result<T> Failure(List<Error> errors) =>
-      new()
-      {
-          IsSuccess = false,
-          Errors = errors,
-      };
+    public static Result<T> Failure(List<Error> errors) => new() { IsSuccess = false, Errors = errors };
 
 
     public new static Result<T> Failure(ErrorType errorType, string errorCode, string message,
@@ -139,7 +110,7 @@ public class Result<T> : IResult<T>
     public TResult Match<TResult>(Func<T, TResult> onSuccess, Func<List<Error>, TResult> onFailure)
     {
         if (IsSuccess)
-            return onSuccess(Value!); // Data مضمونة القيمة عند النجاح
+            return onSuccess(Value!);
         else
             return onFailure(Errors);
     }
@@ -153,4 +124,9 @@ public class Result<T> : IResult<T>
     public static implicit operator Result<T>(List<Error> value)
     => Failure(value);
 
+}
+
+public interface IValidationResult<TSelf>
+{
+    static abstract TSelf Failure(List<Error> errors);
 }

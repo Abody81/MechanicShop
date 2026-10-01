@@ -1,5 +1,3 @@
-using Application.Features.Customers.Commands.UpdateCustomer;
-using MechanicShop.Application.Features.Customers.DTOs;
 using MechanicShop.Domain.Results;
 using Mediator;
 
@@ -12,7 +10,7 @@ public record class UpdateCustomerCommand(
     string LastName,
     string PhoneNumber,
     string Email,
-    IEnumerable<UpdateVehicleCommand> VehiclesCommand
+    IEnumerable<UpdateVehicleCommand> UpdateVehiclesCommand
 
 ) : ICommand<Result>;
 

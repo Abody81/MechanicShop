@@ -5,31 +5,31 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MechanicShop.Infrastructure.Data;
 
-public class AppDbContext : DbContext , IAppDbContext
+public class AppDbContext : DbContext, IAppDbContext
 {
-  public AppDbContext(DbContextOptions<AppDbContext> options)
-    : base(options)
-  {
+    public AppDbContext(DbContextOptions<AppDbContext> options)
+      : base(options)
+    {
 
-  }
+    }
 
-  public DbSet<Customer> Customers => Set<Customer>();
-  public DbSet<Vehicle> Vehicles => Set<Vehicle>();
+    public DbSet<Customer> Customers => Set<Customer>();
+    public DbSet<Vehicle> Vehicles => Set<Vehicle>();
 
-  protected override void OnModelCreating(ModelBuilder modelBuilder)
-  {
-    base.OnModelCreating(modelBuilder);
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
 
-    modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
-  }
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+    }
 
-  protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
-  {
-    base.ConfigureConventions(configurationBuilder);
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        base.ConfigureConventions(configurationBuilder);
 
-    // configurationBuilder.Properties<string>()
-    // .HaveColumnType("varchar");
-  }
-  
+        // configurationBuilder.Properties<string>()
+        // .HaveColumnType("varchar");
+    }
+
 }
 

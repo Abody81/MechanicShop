@@ -1,0 +1,66 @@
+info: 9/23/2026 23:38:50.805 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command) 
+      Executed DbCommand (16ms) [Parameters=[@p0='01a0cffe-13bc-7f38-92c9-3921f88bd05b', @p1='SFtkQWFt7WR5hQx0DByTm@Localhost' (Nullable = false), @p2='Ali' (Nullable = false), @p3='Ahmed' (Nullable = false), @p4='86035314378' (Nullable = false), @p5='01a0cffe-13bf-75d5-a3a0-90acf7074311', @p6='01a0cffe-13bc-7f38-92c9-3921f88bd05b', @p7='B1LOLXZ' (Nullable = false), @p8='Toyota' (Nullable = false), @p9='Camry' (Nullable = false), @p10='2019', @p11='01a0cffe-13bf-7649-93e6-79a107888a53', @p12='01a0cffe-13bc-7f38-92c9-3921f88bd05b', @p13='8HSKYQV' (Nullable = false), @p14='BMW' (Nullable = false), @p15='X5' (Nullable = false), @p16='1990', @p17='01a0cffe-13bf-76b6-8eb4-6c227749dd10', @p18='01a0cffe-13bc-7f38-92c9-3921f88bd05b', @p19='QBU6EVS' (Nullable = false), @p20='Nissan' (Nullable = false), @p21='Sunny' (Nullable = false), @p22='2010'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO customers (id, email, first_name, last_name, phone_number)
+      VALUES (@p0, @p1, @p2, @p3, @p4);
+      INSERT INTO vehicles (id, customer_id, license_plate, make, model, year)
+      VALUES (@p5, @p6, @p7, @p8, @p9, @p10);
+      INSERT INTO vehicles (id, customer_id, license_plate, make, model, year)
+      VALUES (@p11, @p12, @p13, @p14, @p15, @p16);
+      INSERT INTO vehicles (id, customer_id, license_plate, make, model, year)
+      VALUES (@p17, @p18, @p19, @p20, @p21, @p22);
+--------------------------------------------------
+info: 9/23/2026 23:38:51.177 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command) 
+      Executed DbCommand (3ms) [Parameters=[@CustomerId='01a0cffe-13bc-7f38-92c9-3921f88bd05b', @rawPhoneNumber='0771122334'], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM customers AS c
+          WHERE c.id <> @CustomerId AND @rawPhoneNumber = c.phone_number)
+--------------------------------------------------
+info: 9/23/2026 23:38:51.358 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command) 
+      Executed DbCommand (69ms) [Parameters=[@licensePlates={ 'B1LOLXZ', 'ABC-1234', 'XYZ-999' } (DbType = Object), @vehicleIds={ '01a0cffe-13bf-75d5-a3a0-90acf7074311', '01a0cffe-13bf-76b6-8eb4-6c227749dd10' } (DbType = Object)], CommandType='Text', CommandTimeout='30']
+      SELECT v.license_plate
+      FROM vehicles AS v
+      WHERE v.license_plate = ANY (@licensePlates) AND NOT (v.id = ANY (@vehicleIds) AND v.id = ANY (@vehicleIds) IS NOT NULL)
+--------------------------------------------------
+info: 9/23/2026 23:38:51.369 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command) 
+      Executed DbCommand (1ms) [Parameters=[@customerId='01a0cffe-13bc-7f38-92c9-3921f88bd05b', @rawEmail='ali123@Localhost'], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM customers AS c
+          WHERE c.id <> @customerId AND @rawEmail = c.email)
+--------------------------------------------------
+info: 9/23/2026 23:38:51.508 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command) 
+      Executed DbCommand (2ms) [Parameters=[@command_CustomerId='01a0cffe-13bc-7f38-92c9-3921f88bd05b'], CommandType='Text', CommandTimeout='30']
+      SELECT c0.id, c0.email, c0.first_name, c0.last_name, c0.phone_number, v.id, v.customer_id, v.license_plate, v.make, v.model, v.year
+      FROM (
+          SELECT c.id, c.email, c.first_name, c.last_name, c.phone_number
+          FROM customers AS c
+          WHERE c.id = @command_CustomerId
+          LIMIT 2
+      ) AS c0
+      LEFT JOIN vehicles AS v ON c0.id = v.customer_id
+      ORDER BY c0.id
+--------------------------------------------------
+info: 9/23/2026 23:38:55.699 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command) 
+      Executed DbCommand (2ms) [Parameters=[@p4='01a0cffe-13bc-7f38-92c9-3921f88bd05b', @p0='ali123@Localhost' (Nullable = false), @p1='Omar' (Nullable = false), @p2='Mustafa' (Nullable = false), @p3='0771122334' (Nullable = false), @p5='01a0cffe-13bf-7649-93e6-79a107888a53', @p9='01a0cffe-13bf-76b6-8eb4-6c227749dd10', @p6='ABC-1234' (Nullable = false), @p7='Optima' (Nullable = false), @p8='2020', @p10='01a0cffe-1987-7abe-a1a2-887e24f61dfe', @p11='01a0cffe-13bc-7f38-92c9-3921f88bd05b', @p12='XYZ-999' (Nullable = false), @p13='BYD' (Nullable = false), @p14='N10' (Nullable = false), @p15='2026'], CommandType='Text', CommandTimeout='30']
+      UPDATE customers SET email = @p0, first_name = @p1, last_name = @p2, phone_number = @p3
+      WHERE id = @p4;
+      DELETE FROM vehicles
+      WHERE id = @p5;
+      UPDATE vehicles SET license_plate = @p6, model = @p7, year = @p8
+      WHERE id = @p9;
+      INSERT INTO vehicles (id, customer_id, license_plate, make, model, year)
+      VALUES (@p10, @p11, @p12, @p13, @p14, @p15);
+--------------------------------------------------
+info: 9/23/2026 23:38:55.763 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command) 
+      Executed DbCommand (2ms) [Parameters=[@newCustomer_Id='01a0cffe-13bc-7f38-92c9-3921f88bd05b'], CommandType='Text', CommandTimeout='30']
+      SELECT c0.id, c0.email, c0.first_name, c0.last_name, c0.phone_number, v.id, v.customer_id, v.license_plate, v.make, v.model, v.year
+      FROM (
+          SELECT c.id, c.email, c.first_name, c.last_name, c.phone_number
+          FROM customers AS c
+          WHERE c.id = @newCustomer_Id
+          LIMIT 2
+      ) AS c0
+      LEFT JOIN vehicles AS v ON c0.id = v.customer_id
+      ORDER BY c0.id
+--------------------------------------------------

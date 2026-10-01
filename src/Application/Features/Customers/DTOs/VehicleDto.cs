@@ -1,9 +1,10 @@
+using System.Data.Common;
 using MechanicShop.Domain.Entities.Customers.Vehicles;
 
 namespace MechanicShop.Application.Features.Customers.DTOs;
 
-public record class VehicleDto(
-
+public record class VehicleDTO(
+    Guid Id,
     string Make,
     string Model,
     int Year,
@@ -13,9 +14,10 @@ public record class VehicleDto(
 
 public static class VehicleMappingExtensions
 {
-    public static VehicleDto ToDto(this Vehicle vehicle)
+    public static VehicleDTO ToDto(this Vehicle vehicle)
     {
-        return new VehicleDto(
+        return new VehicleDTO(
+            Id: vehicle.Id,
             Make: vehicle.VehicleSpecification.Make,
             Model: vehicle.VehicleSpecification.Model,
             Year: vehicle.VehicleSpecification.Year,

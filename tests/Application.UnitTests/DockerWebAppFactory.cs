@@ -9,19 +9,20 @@ using Npgsql;
 using Respawn;
 using Mediator;
 using MechanicShop.Api;
+using MechanicShop.Infrastructure;
 using Microsoft.Extensions.Hosting;
-
+using Microsoft.Extensions.Logging;
 
 namespace MechanicShop.Application.UnitTests;
 
 public class DockerWebAppFactory : WebApplicationFactory<IAssemblyMarker>, IAsyncLifetime
 {
     private readonly PostgreSqlContainer _dbContainer = new PostgreSqlBuilder("postgres:16-alpine")
-         .WithDatabase("test_db") // Static name required for WithReuse(true) to work!
-         .WithUsername("postgres")
-         .WithPassword("postgres")
-         .WithReuse(true)
-         .Build();
+        .WithDatabase("test_db") // Static name required for WithReuse(true) to work!
+        .WithUsername("postgres")
+        .WithPassword("test")
+        .WithReuse(true)
+        .Build();
 
     private Respawner _respawner = null!;
     private NpgsqlConnection _connection = null!;
@@ -34,10 +35,13 @@ public class DockerWebAppFactory : WebApplicationFactory<IAssemblyMarker>, IAsyn
 
         // Apply EF Core migrations
         var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>()
-            .UseNpgsql(connectionString);
+            .ConfigureAppDbContext(connectionString);
 
         await using var dbContext = new AppDbContext(optionsBuilder.Options);
         await dbContext.Database.MigrateAsync();
+
+        string fullPath = Path.Combine(AppContext.BaseDirectory, "../../../", "connection.txt");
+        await File.WriteAllTextAsync(fullPath, connectionString);
 
         // Initialize Respawn connection
         _connection = new NpgsqlConnection(connectionString);
@@ -59,6 +63,8 @@ public class DockerWebAppFactory : WebApplicationFactory<IAssemblyMarker>, IAsyn
         await _respawner.ResetAsync(_connection);
     }
 
+    public Action<string>? Output { get; set; }
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
@@ -71,7 +77,21 @@ public class DockerWebAppFactory : WebApplicationFactory<IAssemblyMarker>, IAsyn
 
             services.AddDbContext<AppDbContext>(options =>
             {
-                options.UseNpgsql(_dbContainer.GetConnectionString());
+                options.ConfigureAppDbContext(_dbContainer.GetConnectionString())
+                 .LogTo(
+                           message =>
+                           {
+                               if (SqlLoggingContext.IsLoggingEnabled)
+                               {
+                                   Console.WriteLine(message);
+                                   SqlLoggingContext.WriteToFile(message);
+                               }
+                           },
+                           new[] { DbLoggerCategory.Database.Command.Name },
+                           LogLevel.Information
+                       )
+                    .EnableSensitiveDataLogging()
+                    .EnableDetailedErrors();
             });
         });
     }
@@ -112,7 +132,7 @@ public class DockerWebAppFactory : WebApplicationFactory<IAssemblyMarker>, IAsyn
     public TestScope CreateSubcutaneousScope()
     {
         var scope = Services.CreateScope();
-        
+
         return new TestScope(scope);
     }
 
@@ -134,6 +154,7 @@ public class TestScope : IDisposable
 
     public void Dispose()
     {
-        _scope.Dispose(); 
+        _scope.Dispose();
+        GC.SuppressFinalize(this);
     }
 }

@@ -1,11 +1,10 @@
 using MechanicShop.Application.Features.Customers;
 using MechanicShop.Application.Features.Customers.Commands.CreateCustomer;
-using Mediator;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace MechanicShop.Application.UnitTests.Features.Customers.Commands;
 
+[Collection("DockerWebAppFactoryCollection")]
 public class CreateCustomerHandlerTests(DockerWebAppFactory factory) : IClassFixture<DockerWebAppFactory>, IAsyncLifetime
 {
     [Fact]
@@ -93,7 +92,7 @@ public class CreateCustomerHandlerTests(DockerWebAppFactory factory) : IClassFix
 
         using (var scope = factory.CreateSubcutaneousScope())
         {
-            var command = CustomerFactory.Create_CreateCustomerCommand(vehicleCommands: vehicleCommand); ;
+            var command = CustomerFactory.Create_CreateCustomerCommand(vehicleCommands: vehicleCommand); 
 
             var resultShouldSuccess = await scope.Mediator.Send(command);
 
@@ -129,26 +128,20 @@ public class CreateCustomerHandlerTests(DockerWebAppFactory factory) : IClassFix
         Assert.Equal(CustomerAppErrors.LicensePlateDuplicated, result.Errors[0]);
     }
 
-    // [Fact]
-    // public async Task CreateCustomer_WithoutVehicles_SuccessTest()
-    // {
-    //     using var scope = factory.CreateSubcutaneousScope();
-    //     
-    //     var command = CustomerFactory.Create_CreateCustomerCommand(vehicleCommands: []);
+    [Fact]
+    public async Task CreateCustomer_WithoutVehicles_FailureTest()
+    {
+        using var scope = factory.CreateSubcutaneousScope();
 
-    //     // When
-    //     var result = await scope.Mediator.Send(command);
+        var command = CustomerFactory.Create_CreateCustomerCommand_WithoutVehicles();
 
-    //     // Assert
-    //     Assert.True(result.IsSuccess);
-    //     Assert.NotEqual(Guid.Empty, result.Value);
+        // When
+        var result = await scope.Mediator.Send(command);
 
-    //     var customer = await scope.DbContext.Customers
-    //         .Include(c => c.Vehicles)
-    //         .SingleAsync(c => c.Id == result.Value);
-
-    //     Assert.Empty(customer.Vehicles);
-    // }
+        // Assert
+        Assert.False(result.IsSuccess);
+        Assert.Equal(Guid.Empty, result.Value);
+    }
 
 
     public Task DisposeAsync() => Task.CompletedTask;
